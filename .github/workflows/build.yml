@@ -1,0 +1,16 @@
+# Hyder Soft OS - Created by Mustaqeem Hyder
+name: Build Hyder Soft
+on: workflow_dispatch
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build-hyder-soft.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hyder-soft-iso
+          path: hyder-soft/*.iso
